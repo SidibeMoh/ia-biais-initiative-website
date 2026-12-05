@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 export const prerender = true;
 
 // On récupère toutes les réglementations au moment du build
-const res = await fetch("https://api.ai-biais-initiative.org/v_api_regulations?select=*&order=code.asc&limit=100");
+const res = await fetch("https://api.ai-biais-initiative.org/v_api_regulations?select=*&order=code.asc&limit=300");
 const regs = await res.json();
 ---
 
@@ -15,12 +15,12 @@ const regs = await res.json();
     </div>
     <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
       <div class="max-w-3xl">
-        <p class="text-xs font-display font-semibold tracking-[0.14em] uppercase text-ibi-primary mb-6">Référentiel · 68 réglementations</p>
+        <p class="text-xs font-display font-semibold tracking-[0.14em] uppercase text-ibi-primary mb-6">Référentiel · 116 réglementations</p>
         <h1 class="font-display font-extrabold text-4xl md:text-6xl leading-tight mb-6">
           Les réglementations <span class="text-gradient-ibi">mondiales</span> de l'IA
         </h1>
         <p class="text-lg md:text-xl text-ibi-fg3 leading-relaxed">
-          EU AI Act, UNESCO, OCDE, RGPD, NIST AI RMF et 63 autres cadres réglementaires mondiaux. Filtrez par juridiction, type d'obligation et consultez les sanctions applicables.
+          EU AI Act, UNESCO, OCDE, RGPD, NIST AI RMF et 111 autres cadres réglementaires mondiaux. Filtrez par juridiction, type d'obligation et consultez les sanctions applicables.
         </p>
       </div>
     </div>
