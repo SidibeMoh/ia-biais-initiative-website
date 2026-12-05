@@ -8,7 +8,7 @@ const res = await fetch("https://api.ai-biais-initiative.org/v_api_regulations?s
 const regs = await res.json();
 
 // --- LOCALISATION DES PAYS ---
-const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine' };function getRegion(iso) {
+const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine', 'CG': 'Congo', 'EG': 'Égypte', 'KM': 'Comores', 'LR': 'Liberia', 'SC': 'Seychelles' };function getRegion(iso) {
   if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE'].includes(iso)) return 'Europe';
   if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Moyen-Orient / Afrique du Nord';
   if (['US', 'CA', 'BR', 'MX', 'CO', 'EC'].includes(iso)) return 'Amériques';
@@ -88,10 +88,10 @@ const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US'
             </div>
           )}
 
-          <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || "--"}</h3>
+          <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || r.intitule_officiel || "--"}</h3>
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <span class="font-display font-mono text-xs px-2 py-1 rounded bg-ibi-primary/10 text-ibi-primary font-semibold">{r.code || ""}</span>
-              <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{r.juridiction || "-"}</span>
+              <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{getRegion(r.pays_iso2) || "-"}</span>
               {r.type_obligation && <span class="text-xs font-display font-medium px-2 py-1 rounded bg-violet-100 text-violet-800">{r.type_obligation}</span>}
             </div>
             {r.article && <p class="text-sm text-ibi-fg2 mb-3"><strong class="text-ibi-fg">{r.article}</strong></p>}
