@@ -11,16 +11,13 @@ const regs = await res.json();
 const paysNoms = {
   'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine', 'CG': 'Congo', 'EG': 'Égypte', 'KM': 'Comores', 'LR': 'Liberia', 'SC': 'Seychelles', 'CL': 'Chili', 'GQ': 'Guinée équatoriale', 'PA': 'Panama', 'PE': 'Pérou', 'PY': 'Paraguay', 'LK': 'Sri Lanka', 'TW': 'Taïwan', 'VU': 'Vanuatu', 'AZ': 'Azerbaïdjan', 'GE': 'Géorgie', 'HU': 'Hongrie', 'MT': 'Malte', 'TM': 'Turkménistan', 'UA': 'Ukraine', 'MH': 'Îles Marshall', 'UY': 'Uruguay', 'VN': 'Vietnam', 'ZA': 'Afrique du Sud', 'NZ': 'Nouvelle-Zélande', 'BT': 'Bhoutan', 'NR': 'Nauru', 'INT': 'Organisation Internationale', 'KZ': 'Kazakhstan', 'RU': 'Russie', 'BY': 'Biélorussie', 'MD': 'Moldavie', 'AM': 'Arménie'
 };function getRegion(iso) {
-  if (!iso) if (iso === 'INT') return 'Mondial';
-  return 'International';
+  if (!iso) return 'International';
   if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE', 'HU', 'MT', 'GE', 'AZ', 'UA', 'RU', 'KZ', 'BY', 'MD', 'AM'].includes(iso)) return 'Europe';
   if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Moyen-Orient / Afrique du Nord';
   if (['US', 'CA', 'BR', 'MX', 'CO', 'EC', 'CL', 'PA', 'PE', 'PY', 'UY'].includes(iso)) return 'Amériques';
   if (['CN', 'JP', 'KR', 'IN', 'SG', 'AU', 'LK', 'TW', 'TH', 'MY', 'ID', 'VN', 'PH', 'VU', 'TM', 'NZ', 'BT'].includes(iso)) return 'Asie-Pacifique / Océanie';
   if (['BF', 'ZA', 'NG', 'KE', 'CG', 'EG', 'KM', 'LR', 'SC', 'INT-UA', 'GQ'].includes(iso)) return 'Afrique';
   if (['MH', 'NR'].includes(iso)) return 'Océanie';
-  if (iso === 'INT') if (iso === 'INT') return 'Mondial';
-  return 'International';
   if (iso === 'INT') return 'Mondial';
   return 'International';
 }
@@ -80,7 +77,7 @@ const paysNoms = {
       <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {regs.map((r) => (
                   <div class="reg-card bg-white rounded-xl border border-ibi-border p-6 hover:border-ibi-primary hover:shadow-lg transition-all"
-          data-juridiction={r.juridiction || ""}
+          data-juridiction={getRegion(r.pays_iso2) || "-"}
           data-type={r.type_obligation || ""}
           data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation || ""}`.toLowerCase()}>
 
