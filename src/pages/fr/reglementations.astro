@@ -61,10 +61,23 @@ const regs = await res.json();
     <div class="max-w-7xl mx-auto px-6">
       <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {regs.map((r) => (
-          <div class="reg-card bg-white rounded-xl border border-ibi-border p-6 hover:border-ibi-primary hover:shadow-lg transition-all" 
-               data-juridiction={r.juridiction || ""} 
-               data-type={r.type_obligation || ""} 
-               data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation || ""}`.toLowerCase()}>
+                  <div class="reg-card bg-white rounded-xl border border-ibi-border p-6 hover:border-ibi-primary hover:shadow-lg transition-all"
+          data-juridiction={r.juridiction || ""}
+          data-type={r.type_obligation || ""}
+          data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation || ""}`.toLowerCase()}>
+
+          {r.pays_iso2 && (
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="inline-flex items-center rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">
+                📍 {paysNoms[r.pays_iso2] || r.pays_iso2} 
+                <span class="ml-1.5 text-blue-500/80 border-l border-blue-200 pl-1.5">
+                  {getRegion(r.pays_iso2)}
+                </span>
+              </span>
+            </div>
+          )}
+
+          <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || "--"}</h3>
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <span class="font-display font-mono text-xs px-2 py-1 rounded bg-ibi-primary/10 text-ibi-primary font-semibold">{r.code || ""}</span>
               <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{r.juridiction || "-"}</span>
