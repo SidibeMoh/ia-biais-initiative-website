@@ -9,15 +9,17 @@ const regs = await res.json();
 
 // --- LOCALISATION DES PAYS ---
 const paysNoms = {
-  'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine', 'CG': 'Congo', 'EG': 'Égypte', 'KM': 'Comores', 'LR': 'Liberia', 'SC': 'Seychelles', 'CL': 'Chili', 'GQ': 'Guinée équatoriale', 'PA': 'Panama', 'PE': 'Pérou', 'PY': 'Paraguay', 'LK': 'Sri Lanka', 'TW': 'Taïwan', 'VU': 'Vanuatu', 'AZ': 'Azerbaïdjan', 'GE': 'Géorgie', 'HU': 'Hongrie', 'MT': 'Malte', 'TM': 'Turkménistan', 'UA': 'Ukraine', 'MH': 'Îles Marshall', 'UY': 'Uruguay', 'VN': 'Vietnam', 'ZA': 'Afrique du Sud', 'INT': 'International', 'KZ': 'Kazakhstan', 'RU': 'Russie', 'BY': 'Biélorussie', 'MD': 'Moldavie', 'AM': 'Arménie'
+  'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine', 'CG': 'Congo', 'EG': 'Égypte', 'KM': 'Comores', 'LR': 'Liberia', 'SC': 'Seychelles', 'CL': 'Chili', 'GQ': 'Guinée équatoriale', 'PA': 'Panama', 'PE': 'Pérou', 'PY': 'Paraguay', 'LK': 'Sri Lanka', 'TW': 'Taïwan', 'VU': 'Vanuatu', 'AZ': 'Azerbaïdjan', 'GE': 'Géorgie', 'HU': 'Hongrie', 'MT': 'Malte', 'TM': 'Turkménistan', 'UA': 'Ukraine', 'MH': 'Îles Marshall', 'UY': 'Uruguay', 'VN': 'Vietnam', 'ZA': 'Afrique du Sud', 'NZ': 'Nouvelle-Zélande', 'BT': 'Bhoutan', 'NR': 'Nauru', 'INT': 'International', 'KZ': 'Kazakhstan', 'RU': 'Russie', 'BY': 'Biélorussie', 'MD': 'Moldavie', 'AM': 'Arménie'
 };function getRegion(iso) {
-  if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE', 'HU', 'MT', 'GE', 'AZ'].includes(iso)) return 'Europe';
+  if (!iso) return 'International';
+  if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE', 'HU', 'MT', 'GE', 'AZ', 'UA', 'RU', 'KZ', 'BY', 'MD', 'AM'].includes(iso)) return 'Europe';
   if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Moyen-Orient / Afrique du Nord';
-  if (['US', 'CA', 'BR', 'MX', 'CO', 'EC', 'CL', 'PA', 'PE', 'PY'].includes(iso)) return 'Amériques';
-  if (['CN', 'JP', 'KR', 'IN', 'SG', 'AU', 'LK', 'TW', 'TH', 'MY', 'ID', 'VN', 'PH', 'VU'].includes(iso)) return 'Asie-Pacifique / Océanie';
+  if (['US', 'CA', 'BR', 'MX', 'CO', 'EC', 'CL', 'PA', 'PE', 'PY', 'UY'].includes(iso)) return 'Amériques';
+  if (['CN', 'JP', 'KR', 'IN', 'SG', 'AU', 'LK', 'TW', 'TH', 'MY', 'ID', 'VN', 'PH', 'VU', 'TM', 'NZ', 'BT'].includes(iso)) return 'Asie-Pacifique / Océanie';
   if (['BF', 'ZA', 'NG', 'KE', 'CG', 'EG', 'KM', 'LR', 'SC', 'INT-UA', 'GQ'].includes(iso)) return 'Afrique';
-    if (['AU'].includes(iso)) return 'Océanie';
-  if (['INT-UA'].includes(iso)) return 'Afrique';return 'International';
+  if (['MH', 'NR'].includes(iso)) return 'Océanie';
+  if (iso === 'INT') return 'International';
+  return 'International';
 }
 ---
 
