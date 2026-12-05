@@ -90,15 +90,15 @@ function getRegion(iso) {
           <div class="reg-card bg-white rounded-xl border border-ibi-border p-6 hover:border-ibi-primary hover:shadow-lg transition-all" 
                data-juridiction={getRegion(r.pays_iso2) || ""}
                data-type={r.type_obligation || ""} 
-               data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation || ""}`.toLowerCase()}>
+               data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation_en || r.obligation || ""}`.toLowerCase()}>
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <span class="font-display font-mono text-xs px-2 py-1 rounded bg-ibi-primary/10 text-ibi-primary font-semibold">{r.code || ""}</span>
               <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{getRegion(r.pays_iso2) || "-"}</span>
               {r.type_obligation && <span class="text-xs font-display font-medium px-2 py-1 rounded bg-violet-100 text-violet-800">{translateTag(r.type_obligation)}</span>}
             </div>
-            <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || r.intitule_officiel || "--"}</h3>
+            <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte_en || r.intitule_en || r.texte || r.intitule_officiel || "--"}</h3>
             {r.article && <p class="text-sm text-ibi-fg2 mb-3"><strong class="text-ibi-fg">{r.article}</strong></p>}
-            <p class="text-sm text-ibi-fg2 leading-relaxed mb-4">{r.obligation || ""}</p>
+            <p class="text-sm text-ibi-fg2 leading-relaxed mb-4">{r.obligation_en || r.obligation || ""}</p>
             {r.deadline && <div class="text-xs text-ibi-fg3 mb-2"><strong class="text-ibi-fg2">Deadline:</strong> {r.deadline}</div>}
             {r.sanction && <div class="text-xs text-red-700 mt-2 p-2 bg-red-50 rounded border border-red-100"><strong>&#x26A0; Sanction:</strong> {r.sanction}</div>}
           </div>
