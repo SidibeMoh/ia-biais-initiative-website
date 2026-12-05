@@ -12,8 +12,8 @@ const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US'
   if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE'].includes(iso)) return 'Europe';
   if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Moyen-Orient / Afrique du Nord';
   if (['US', 'CA', 'BR', 'MX', 'CO', 'EC'].includes(iso)) return 'Amériques';
-  if (['CN', 'JP', 'KR', 'IN', 'SG'].includes(iso)) return 'Asie-Pacifique';
-  if (['BF', 'ZA', 'NG', 'KE'].includes(iso)) return 'Afrique';
+  if (['CN', 'JP', 'KR', 'IN', 'SG', 'AU'].includes(iso)) return 'Asie-Pacifique / Océanie';
+  if (['BF', 'ZA', 'NG', 'KE', 'CG', 'EG', 'KM', 'LR', 'SC', 'INT-UA'].includes(iso)) return 'Afrique';
     if (['AU'].includes(iso)) return 'Océanie';
   if (['INT-UA'].includes(iso)) return 'Afrique';return 'International';
 }
