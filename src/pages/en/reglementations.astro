@@ -5,6 +5,21 @@ export const prerender = true;
 
 const res = await fetch("https://api.ai-biais-initiative.org/v_api_regulations?select=*&order=code.asc&limit=100");
 const regs = await res.json();
+const paysNoms = {
+  'AE': 'United Arab Emirates', 'EU': 'European Union', 'US': 'United States', 'FR': 'France', 'MA': 'Morocco', 'CN': 'China', 'JP': 'Japan', 'BF': 'Burkina Faso', 'TN': 'Tunisia', 'IN': 'India', 'CO': 'Colombia', 'EC': 'Ecuador', 'AU': 'Australia', 'BR': 'Brazil', 'CA': 'Canada', 'INT-UA': 'African Union', 'AR': 'Argentina', 'CG': 'Congo', 'EG': 'Egypt', 'KM': 'Comoros', 'LR': 'Liberia', 'SC': 'Seychelles', 'CL': 'Chile', 'GQ': 'Equatorial Guinea', 'PA': 'Panama', 'PE': 'Peru', 'PY': 'Paraguay', 'LK': 'Sri Lanka', 'TW': 'Taiwan', 'VU': 'Vanuatu', 'AZ': 'Azerbaijan', 'GE': 'Georgia', 'HU': 'Hungary', 'MT': 'Malta', 'TM': 'Turkmenistan', 'UA': 'Ukraine', 'MH': 'Marshall Islands', 'UY': 'Uruguay', 'VN': 'Vietnam', 'ZA': 'South Africa', 'NZ': 'New Zealand', 'BT': 'Bhutan', 'NR': 'Nauru', 'INT': 'International Organization', 'KZ': 'Kazakhstan', 'RU': 'Russia', 'BY': 'Belarus', 'MD': 'Moldova', 'AM': 'Armenia'
+};
+
+function getRegion(iso) {
+  if (!iso) return 'International';
+  if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE', 'HU', 'MT', 'GE', 'AZ', 'UA', 'RU', 'KZ', 'BY', 'MD', 'AM'].includes(iso)) return 'Europe';
+  if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Middle East / North Africa';
+  if (['US', 'CA', 'BR', 'MX', 'CO', 'EC', 'CL', 'PA', 'PE', 'PY', 'UY'].includes(iso)) return 'Americas';
+  if (['CN', 'JP', 'KR', 'IN', 'SG', 'AU', 'LK', 'TW', 'TH', 'MY', 'ID', 'VN', 'PH', 'VU', 'TM', 'NZ', 'BT'].includes(iso)) return 'Asia-Pacific / Oceania';
+  if (['BF', 'ZA', 'NG', 'KE', 'CG', 'EG', 'KM', 'LR', 'SC', 'INT-UA', 'GQ'].includes(iso)) return 'Africa';
+  if (['MH', 'NR'].includes(iso)) return 'Oceania';
+  if (iso === 'INT') return 'Global';
+  return 'International';
+}
 ---
 
 <BaseLayout title="Global AI Regulations | AI BIAIS" description="Discover 68 global regulatory frameworks governing Artificial Intelligence (EU AI Act, GDPR, NIST AI RMF, etc.).">
@@ -61,15 +76,15 @@ const regs = await res.json();
       <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {regs.map((r) => (
           <div class="reg-card bg-white rounded-xl border border-ibi-border p-6 hover:border-ibi-primary hover:shadow-lg transition-all" 
-               data-juridiction={r.juridiction || ""} 
+               data-juridiction={getRegion(r.pays_iso2) || ""}
                data-type={r.type_obligation || ""} 
                data-search={`${r.texte || ""} ${r.code || ""} ${r.obligation || ""}`.toLowerCase()}>
             <div class="flex flex-wrap items-center gap-2 mb-4">
               <span class="font-display font-mono text-xs px-2 py-1 rounded bg-ibi-primary/10 text-ibi-primary font-semibold">{r.code || ""}</span>
-              <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{r.juridiction || "-"}</span>
+              <span class="text-xs font-display font-medium px-2 py-1 rounded bg-ibi-arctic text-ibi-fg2">{getRegion(r.pays_iso2) || "-"}</span>
               {r.type_obligation && <span class="text-xs font-display font-medium px-2 py-1 rounded bg-violet-100 text-violet-800">{r.type_obligation}</span>}
             </div>
-            <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || "-"}</h3>
+            <h3 class="font-display font-bold text-lg mb-2 leading-snug">{r.texte || r.intitule_officiel || "--"}</h3>
             {r.article && <p class="text-sm text-ibi-fg2 mb-3"><strong class="text-ibi-fg">{r.article}</strong></p>}
             <p class="text-sm text-ibi-fg2 leading-relaxed mb-4">{r.obligation || ""}</p>
             {r.deadline && <div class="text-xs text-ibi-fg3 mb-2"><strong class="text-ibi-fg2">Deadline:</strong> {r.deadline}</div>}
