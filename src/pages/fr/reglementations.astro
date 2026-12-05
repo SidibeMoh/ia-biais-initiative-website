@@ -8,7 +8,7 @@ const res = await fetch("https://api.ai-biais-initiative.org/v_api_regulations?s
 const regs = await res.json();
 
 // --- LOCALISATION DES PAYS ---
-const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine' };function getRegion(iso) {
+const paysNoms = { 'AE': 'Émirats Arabes Unis', 'EU': 'Union européenne', 'US': 'États-Unis', 'FR': 'France', 'MA': 'Maroc', 'CN': 'Chine', 'JP': 'Japon', 'BF': 'Burkina Faso', 'TN': 'Tunisie', 'IN': 'Inde', 'CO': 'Colombie', 'EC': 'Équateur', 'AU': 'Australie', 'BR': 'Brésil', 'CA': 'Canada', 'INT-UA': 'Union africaine', 'AR': 'Argentine' };function getRegion(iso) {
   if (['EU', 'FR', 'DE', 'ES', 'IT', 'BE'].includes(iso)) return 'Europe';
   if (['AE', 'SA', 'QA', 'MA', 'TN', 'DZ'].includes(iso)) return 'Moyen-Orient / Afrique du Nord';
   if (['US', 'CA', 'BR', 'MX', 'CO', 'EC'].includes(iso)) return 'Amériques';
